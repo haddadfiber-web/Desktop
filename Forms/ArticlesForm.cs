@@ -5,6 +5,7 @@ using System.Globalization;
 
 namespace Desktop.Forms;
 
+[System.ComponentModel.DesignerCategory("Form")]
 public partial class ArticlesForm : Form
 {
     private int? _selectedId;

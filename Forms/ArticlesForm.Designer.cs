@@ -43,6 +43,8 @@ partial class ArticlesForm
     private TextBox txtSearch;
     private Button btnSupprimer;
     private DataGridView grid;
+    private DataGridViewCellStyle styleHeader;
+    private DataGridViewCellStyle styleCell;
     private DataGridViewTextBoxColumn colCode;
     private DataGridViewTextBoxColumn colDesignation;
     private DataGridViewTextBoxColumn colUnite;
@@ -83,6 +85,8 @@ partial class ArticlesForm
         this.txtSearch = new TextBox();
         this.btnSupprimer = new Button();
         this.grid = new DataGridView();
+        this.styleHeader = new DataGridViewCellStyle();
+        this.styleCell = new DataGridViewCellStyle();
         this.colCode = new DataGridViewTextBoxColumn();
         this.colDesignation = new DataGridViewTextBoxColumn();
         this.colUnite = new DataGridViewTextBoxColumn();
@@ -357,10 +361,16 @@ partial class ArticlesForm
         this.grid.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
         this.grid.BackgroundColor = System.Drawing.Color.White;
         this.grid.BorderStyle = System.Windows.Forms.BorderStyle.None;
-        this.grid.ColumnHeadersDefaultCellStyle = new System.Windows.Forms.DataGridViewCellStyle { BackColor = System.Drawing.Color.FromArgb(242, 245, 249), ForeColor = System.Drawing.Color.FromArgb(32, 52, 79), Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point) };
+        this.styleHeader.BackColor = System.Drawing.Color.FromArgb(242, 245, 249);
+        this.styleHeader.ForeColor = System.Drawing.Color.FromArgb(32, 52, 79);
+        this.styleHeader.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+        this.grid.ColumnHeadersDefaultCellStyle = this.styleHeader;
         this.grid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
         this.grid.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { this.colCode, this.colDesignation, this.colUnite, this.colPrixAchat, this.colPrixVente, this.colQuantite });
-        this.grid.DefaultCellStyle = new System.Windows.Forms.DataGridViewCellStyle { Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point), SelectionBackColor = System.Drawing.Color.FromArgb(220, 235, 249), SelectionForeColor = System.Drawing.Color.FromArgb(32, 52, 79) };
+        this.styleCell.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+        this.styleCell.SelectionBackColor = System.Drawing.Color.FromArgb(220, 235, 249);
+        this.styleCell.SelectionForeColor = System.Drawing.Color.FromArgb(32, 52, 79);
+        this.grid.DefaultCellStyle = this.styleCell;
         this.grid.Dock = System.Windows.Forms.DockStyle.Fill;
         this.grid.EnableHeadersVisualStyles = false;
         this.grid.MultiSelect = false;
