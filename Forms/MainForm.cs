@@ -84,7 +84,6 @@ public partial class MainForm : Form
         _content.AutoScroll = true;
         main.Controls.Add(_content);
         _content.BringToFront();
-        _sidebar.BringToFront();
     }
 
     private void AddSection(FlowLayoutPanel nav, string title)
