@@ -112,10 +112,20 @@ public partial class MainForm : Form
     {
         if (section == "Tableau de bord") { ShowDashboard(); return; }
         _pageTitle.Text = section;
-        _pageSubtitle.Text = section == "Clients"
-            ? "Gestion de la fiche client et du portefeuille clients"
-            : $"Espace de gestion : {section.ToLowerInvariant()}";
+        _pageSubtitle.Text = section switch
+        {
+            "Clients" => "Gestion de la fiche client et du portefeuille clients",
+            "Articles" => "Gestion du catalogue des articles et des stocks",
+            _ => $"Espace de gestion : {section.ToLowerInvariant()}"
+        };
         _content.Controls.Clear();
+        if (section == "Articles")
+        {
+            var articlesView = new ArticlesForm { TopLevel = false, FormBorderStyle = FormBorderStyle.None, Dock = DockStyle.Fill };
+            _content.Controls.Add(articlesView);
+            articlesView.Show();
+            return;
+        }
         if (section == "Clients")
         {
             var view = new ClientsForm { TopLevel = false, FormBorderStyle = FormBorderStyle.None, Dock = DockStyle.Fill };
