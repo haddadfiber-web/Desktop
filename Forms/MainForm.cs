@@ -4,7 +4,7 @@ using Desktop.Models;
 
 namespace Desktop.Forms;
 
-public class MainForm : Form
+public partial class MainForm : Form
 {
     private readonly Panel _sidebar = new();
     private readonly Panel _content = new();
@@ -18,13 +18,7 @@ public class MainForm : Form
 
     public MainForm()
     {
-        Text = "DepotPro - Gestion de dépôt";
-        StartPosition = FormStartPosition.CenterScreen;
-        MinimumSize = new Size(1100, 680);
-        Size = new Size(1440, 820);
-        BackColor = Page;
-        Font = new Font("Segoe UI", 9F);
-
+        InitializeComponent();
         BuildShell();
         ShowDashboard();
     }
