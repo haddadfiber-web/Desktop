@@ -73,23 +73,24 @@ public class MainForm : Form
         top.Controls.Add(status);
         main.Controls.Add(top);
 
-        _content.Dock = DockStyle.Fill;
-        _content.Padding = new Padding(30);
-        _content.AutoScroll = true;
-        main.Controls.Add(_content);
-
+        var pageHeader = new Panel { Dock = DockStyle.Top, Height = 100, BackColor = Page, Padding = new Padding(30, 15, 20, 5) };
         _pageTitle.AutoSize = true;
         _pageTitle.Font = new Font("Segoe UI", 24, FontStyle.Bold);
         _pageTitle.ForeColor = Ink;
-        _pageTitle.Location = new Point(30, 24);
+        _pageTitle.Location = new Point(30, 12);
         _pageSubtitle.AutoSize = true;
         _pageSubtitle.ForeColor = Color.FromArgb(120, 135, 154);
-        _pageSubtitle.Location = new Point(32, 70);
-        main.Controls.Add(_pageTitle);
-        main.Controls.Add(_pageSubtitle);
-        _pageTitle.BringToFront();
-        _pageSubtitle.BringToFront();
+        _pageSubtitle.Location = new Point(32, 61);
+        pageHeader.Controls.Add(_pageTitle);
+        pageHeader.Controls.Add(_pageSubtitle);
+        main.Controls.Add(pageHeader);
+
+        _content.Dock = DockStyle.Fill;
+        _content.Padding = new Padding(30, 5, 30, 30);
+        _content.AutoScroll = true;
+        main.Controls.Add(_content);
         _content.BringToFront();
+        _sidebar.BringToFront();
     }
 
     private void AddSection(FlowLayoutPanel nav, string title)
