@@ -20,6 +20,7 @@ public class ClientsForm : Form
     private readonly Label _count = new();
     private readonly Label _status = new();
     private int? _selectedId;
+    private List<Client> _allClients = new();
 
     private static readonly Color Ink = Color.FromArgb(32, 52, 79);
     private static readonly Color Accent = Color.FromArgb(22, 119, 200);
@@ -162,6 +163,7 @@ public class ClientsForm : Form
             await using var db = new DepotDbContext();
             await db.Database.EnsureCreatedAsync();
             var rows = await db.Clients.AsNoTracking().OrderBy(c => c.Nom).ThenBy(c => c.Prenom).ToListAsync();
+            _allClients = rows;
             _grid.DataSource = rows;
             _count.Text = $"{rows.Count} client(s) enregistré(s)";
             _status.Text = "Base de données SQLite connectée.";
@@ -176,9 +178,8 @@ public class ClientsForm : Form
 
     private void ApplySearch()
     {
-        if (_grid.DataSource is not IEnumerable<Client> clients) return;
         var q = _search.Text.Trim();
-        var filtered = string.IsNullOrEmpty(q) ? clients.ToList() : clients.Where(c =>
+        var filtered = string.IsNullOrEmpty(q) ? _allClients.ToList() : _allClients.Where(c =>
             c.Code.Contains(q, StringComparison.OrdinalIgnoreCase) ||
             c.Nom.Contains(q, StringComparison.OrdinalIgnoreCase) ||
             c.Prenom.Contains(q, StringComparison.OrdinalIgnoreCase) ||
