@@ -5,7 +5,7 @@ using System.Drawing;
 
 namespace Desktop.Forms;
 
-public class ClientsForm : Form
+public partial class ClientsForm : Form
 {
     private readonly TextBox _code = Field();
     private readonly TextBox _nom = Field();
@@ -27,10 +27,10 @@ public class ClientsForm : Form
 
     public ClientsForm()
     {
-        BackColor = Color.FromArgb(243, 246, 250);
-        Padding = new Padding(0, 0, 12, 12);
+        InitializeComponent();
         BuildUi();
-        Load += async (_, _) => await LoadClientsAsync();
+        if (System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime)
+            Load += async (_, _) => await LoadClientsAsync();
     }
 
     private static TextBox Field() => new() { BorderStyle = BorderStyle.FixedSingle, Font = new Font("Segoe UI", 9), Height = 29, Dock = DockStyle.Fill };
